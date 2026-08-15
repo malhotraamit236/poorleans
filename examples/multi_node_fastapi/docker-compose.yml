@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: poorleans
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: poorleans
+    volumes:
+      - ../../poorleans/backends/postgres/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build:
+      context: ../..
+      dockerfile: examples/multi_node_fastapi/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:poorleans@postgres:5432/poorleans
+      PEER_PORT: "9000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "8000"
+      - "9000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - app

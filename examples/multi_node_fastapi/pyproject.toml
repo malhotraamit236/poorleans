@@ -1,0 +1,17 @@
+[project]
+name = "poorleans-multi-node-fastapi-example"
+version = "0.1.0"
+description = "FastAPI front door co-hosted with a poorleans grain node, for a docker-compose multi-node demo"
+requires-python = ">=3.11"
+dependencies = [
+    "poorleans",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "asyncpg>=0.29",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+poorleans = { path = "../..", editable = true }

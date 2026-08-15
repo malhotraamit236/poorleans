@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# uv / venvs (every uv sub-project, including examples/multi_node_fastapi,
+# gets its own .venv -- this pattern matches at any depth)
+.venv/
+
+# Secrets / local env overrides -- never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+
+# Misc local artifacts
+*.log
